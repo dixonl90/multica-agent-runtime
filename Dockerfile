@@ -99,7 +99,7 @@ RUN npm install -g \
     @openai/codex@0.175.0 \
     opencode-ai@1.19.6 \
     hermes-agent@1.0.0 \
-    @earendil-works/pi-coding-agent@1.8.0 \
+    @earendil-works/pi-coding-agent@1.9.0 \
     openclaw@2026.12.7 \
     add-mcp@2.6.1 \
     && chown -R agent:agent /home/agent
