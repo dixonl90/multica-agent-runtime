@@ -101,7 +101,7 @@ RUN npm install -g \
     hermes-agent@1.0.2 \
     @earendil-works/pi-coding-agent@1.9.1 \
     openclaw@2026.12.8 \
-    add-mcp@2.6.1 \
+    add-mcp@2.8.0 \
     && chown -R agent:agent /home/agent
 
 # ── Everything below runs as the non-root agent user ──────────────────────
