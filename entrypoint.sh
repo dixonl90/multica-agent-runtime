@@ -87,11 +87,11 @@ if [ "$have_git_creds" = 1 ]; then
 AGENT_CONFIG_DIR="${AGENT_CONFIG_DIR:-$HOME/.agent-config}"
 mkdir -p "$AGENT_CONFIG_DIR/claude" "$AGENT_CONFIG_DIR/codex" \
          "$AGENT_CONFIG_DIR/opencode" "$AGENT_CONFIG_DIR/gemini" \
-         "$HOME/.local/share"
+         "$AGENT_CONFIG_DIR/omp" "$HOME/.local/share"
 # OpenCode keeps auth/data under ~/.local/share/opencode; Antigravity under
-# ~/.gemini. Replace each fixed path with a symlink into the shared dir (skip if
-# it is already the symlink, to stay idempotent across reruns).
-for link in ".local/share/opencode:opencode" ".gemini:gemini"; do
+# ~/.gemini; Oh-My-Pi under ~/.omp. Replace each fixed path with a symlink into
+# the shared dir (skip if it is already the symlink, to stay idempotent across reruns).
+for link in ".local/share/opencode:opencode" ".gemini:gemini" ".omp:omp"; do
   path="$HOME/${link%%:*}"; target="$AGENT_CONFIG_DIR/${link##*:}"
   [ -L "$path" ] || rm -rf "$path"
   ln -sfn "$target" "$path"
