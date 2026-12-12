@@ -1,7 +1,7 @@
 # Multica.ai connected-agent runtime — generic base image.
 #
 # Ships the multica daemon + agent CLIs (Claude Code, Codex, OpenCode,
-# Antigravity, Hermes, Pi, OpenClaw) + git and the host CLIs gh/glab/tea + mise. NO language toolchain
+# Antigravity, Hermes, Pi, Oh-My-Pi, OpenClaw) + git and the host CLIs gh/glab/tea + mise. NO language toolchain
 # is baked in, so this image is stack-agnostic. Projects provision their own
 # toolchain at runtime via mise,
 # a SETUP_CMD bootstrap, or by extending this image (see README).
@@ -70,6 +70,20 @@ RUN v=0.14.2 && arch="$(dpkg --print-architecture)" && \
 ARG YQ_VERSION=v4.54.3
 RUN curl -fsSL "https://github.com/mikefarah/yq/releases/download/${YQ_VERSION}/yq_linux_$(dpkg --print-architecture)" \
       -o /usr/local/bin/yq && chmod +x /usr/local/bin/yq
+
+# Oh-My-Pi (`omp`), a pi-based coding agent that Multica supports as a built-in
+# runtime (it looks for `omp` on PATH). The npm package needs Bun, so install the
+# self-contained release binary instead, verified against the release SHA256SUMS.
+ARG OMP_VERSION=v19.5.1
+RUN arch="$(dpkg --print-architecture)" && \
+    case "$arch" in amd64) a=x64 ;; arm64) a=arm64 ;; *) echo "unsupported arch $arch" >&2; exit 1 ;; esac && \
+    base="https://github.com/can1357/oh-my-pi/releases/download/${OMP_VERSION}" && \
+    mkdir /tmp/omp && cd /tmp/omp && \
+    curl -fsSLO "${base}/omp-linux-${a}" && \
+    curl -fsSLO "${base}/SHA256SUMS.txt" && \
+    grep " omp-linux-${a}\$" SHA256SUMS.txt | sha256sum -c - && \
+    install -m 0755 "omp-linux-${a}" /usr/local/bin/omp && \
+    cd / && rm -rf /tmp/omp
 
 # ── Non-root user ─────────────────────────────────────────────────────────
 RUN groupadd -g 10001 agent && \

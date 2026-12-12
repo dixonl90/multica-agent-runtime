@@ -10,7 +10,7 @@ Stack-agnostic by design: it ships the agent CLIs and the `multica` daemon, but
 
 ## What's inside
 
-- **Agent CLIs**: Claude Code, OpenAI Codex, OpenCode, Antigravity (`agy`), Hermes (`hermes`), Pi (`pi`), OpenClaw (`openclaw`)
+- **Agent CLIs**: Claude Code, OpenAI Codex, OpenCode, Antigravity (`agy`), Hermes (`hermes`), Pi (`pi`), Oh-My-Pi (`omp`), OpenClaw (`openclaw`)
 - **`multica`** daemon + CLI
 - **Chromium** for browser-driven automation inside the runtime
 - **`tini`** as PID 1 so orphaned child processes are reaped and signals propagate cleanly
