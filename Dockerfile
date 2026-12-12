@@ -96,7 +96,7 @@ ENV HOME=/home/agent
 ENV PIP_BREAK_SYSTEM_PACKAGES=1
 RUN npm install -g \
     @anthropic-ai/claude-code@2.1.346 \
-    @openai/codex@0.177.1 \
+    @openai/codex@0.177.3 \
     opencode-ai@1.19.6 \
     hermes-agent@1.0.2 \
     @earendil-works/pi-coding-agent@1.9.1 \
