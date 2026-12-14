@@ -114,7 +114,7 @@ RUN npm install -g \
     opencode-ai@1.19.6 \
     hermes-agent@1.0.3 \
     @earendil-works/pi-coding-agent@1.10.0 \
-    openclaw@2026.12.10 \
+    openclaw@2026.12.11 \
     add-mcp@2.8.0 \
     && chown -R agent:agent /home/agent
 
