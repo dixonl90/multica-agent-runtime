@@ -112,7 +112,7 @@ RUN npm install -g \
     @anthropic-ai/claude-code@2.1.351 \
     @openai/codex@0.178.0 \
     opencode-ai@1.19.6 \
-    hermes-agent@1.0.4 \
+    hermes-agent@1.0.5 \
     @earendil-works/pi-coding-agent@1.10.0 \
     openclaw@2026.12.13 \
     add-mcp@2.8.0 \
