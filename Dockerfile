@@ -109,7 +109,7 @@ ENV HOME=/home/agent
 # pip even as root. Setting this flag is safe inside a container.
 ENV PIP_BREAK_SYSTEM_PACKAGES=1
 RUN npm install -g \
-    @anthropic-ai/claude-code@2.1.353 \
+    @anthropic-ai/claude-code@2.1.354 \
     @openai/codex@0.179.0 \
     opencode-ai@1.19.6 \
     hermes-agent@1.0.8 \
