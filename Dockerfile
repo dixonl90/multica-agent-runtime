@@ -74,7 +74,7 @@ RUN curl -fsSL "https://github.com/mikefarah/yq/releases/download/${YQ_VERSION}/
 # Oh-My-Pi (`omp`), a pi-based coding agent that Multica supports as a built-in
 # runtime (it looks for `omp` on PATH). The npm package needs Bun, so install the
 # self-contained release binary instead, verified against the release SHA256SUMS.
-ARG OMP_VERSION=v19.8.10
+ARG OMP_VERSION=v19.8.11
 RUN arch="$(dpkg --print-architecture)" && \
     case "$arch" in amd64) a=x64 ;; arm64) a=arm64 ;; *) echo "unsupported arch $arch" >&2; exit 1 ;; esac && \
     base="https://github.com/can1357/oh-my-pi/releases/download/${OMP_VERSION}" && \
